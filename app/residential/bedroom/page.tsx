@@ -16,10 +16,39 @@ import { serviceJsonLd } from '@/lib/seo/jsonLd';
 const ROUTE = '/residential/bedroom';
 
 export const metadata: Metadata = {
-  title: 'Bedroom Interior Designers in Chennai | Luxe Axis',
+  title: 'Master Bedroom Interior Designers in Chennai | Luxe Axis',
   description:
-    'Premium bedroom interior design in Chennai. Master suites, walk-in wardrobes, Gyproc false ceilings, ambient lighting. 45-day delivery, flat 10-year warranty.',
+    'Premium bedroom interior design in Chennai. Custom master bedroom suites, walk-in closets, Gyproc acoustic false ceilings, ambient circadian lighting, 45-day handover, and 10-year warranty.',
+  keywords: [
+    'bedroom interior designers in chennai',
+    'master bedroom design chennai',
+    'luxury bedroom interiors',
+    'kids bedroom interior design chennai',
+    'headboard and accent wall design',
+    'bedroom false ceiling lighting',
+  ],
   alternates: canonicalFor(ROUTE),
+  openGraph: {
+    title: 'Master Bedroom Interior Designers in Chennai | Luxe Axis',
+    description:
+      'Master suites, walk-in closets, acoustic false ceilings, and ambient circadian lighting with 45-day guaranteed delivery in Chennai.',
+    url: canonicalFor(ROUTE).canonical,
+    images: [
+      {
+        url: '/posters/residential-bedroom-hero.png',
+        width: 1200,
+        height: 630,
+        alt: 'Luxe Axis Luxury Master Bedroom Design Chennai',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Master Bedroom Interior Designers in Chennai | Luxe Axis',
+    description:
+      'Master suites, walk-in wardrobes, and ambient lighting with 10-year warranty.',
+    images: ['/posters/residential-bedroom-hero.png'],
+  },
 };
 
 export default async function BedroomPage() {
@@ -58,7 +87,7 @@ export default async function BedroomPage() {
         'Concealed floating bedside storage units',
         'Flat 10-year warranty included',
       ],
-      image: '/posters/pricing-axis.avif',
+      image: '/posters/residential-bedroom-hero.png',
     },
     {
       tag: 'Minimalist',
@@ -71,7 +100,7 @@ export default async function BedroomPage() {
         'Muted, serene monochromatic palette',
         'Flat 10-year warranty included',
       ],
-      image: '/posters/portfolio.avif',
+      image: '/posters/service-master-bedroom.png',
     },
     {
       tag: 'Traditional',
@@ -84,7 +113,7 @@ export default async function BedroomPage() {
         'Warm-toned ambient lighting channels',
         'Flat 10-year warranty included',
       ],
-      image: '/posters/persona-router.avif',
+      image: '/posters/room-master-bedroom.png',
     },
     {
       tag: 'Luxe Suite',
@@ -97,7 +126,7 @@ export default async function BedroomPage() {
         'Italian marble or veneer accent surfaces',
         'Flat 10-year warranty included',
       ],
-      image: '/posters/hero.avif',
+      image: '/posters/room-wardrobe-storage.png',
     },
   ];
 
@@ -145,25 +174,25 @@ export default async function BedroomPage() {
       title: 'Contemporary Master Suite with Walk-In Wardrobe',
       tag: 'Master Bedroom',
       location: 'Adyar, Chennai',
-      image: '/posters/hero.avif',
+      image: '/posters/room-master-bedroom.png',
     },
     {
       title: 'Serene Minimalist Platform Bedroom',
       tag: 'Minimalist',
       location: 'T. Nagar, Chennai',
-      image: '/posters/portfolio.avif',
+      image: '/posters/residential-bedroom-hero.png',
     },
     {
       title: 'Kids Bedroom with Loft & Study Zone',
       tag: 'Kids Bedroom',
       location: 'OMR, Chennai',
-      image: '/posters/pricing-axis.avif',
+      image: '/posters/room-kids-room.png',
     },
     {
       title: 'Warm Caramel Neutral Guest Retreat',
       tag: 'Guest Bedroom',
       location: 'Anna Nagar, Chennai',
-      image: '/posters/persona-router.avif',
+      image: '/posters/service-master-bedroom.png',
     },
   ];
 
@@ -299,47 +328,70 @@ export default async function BedroomPage() {
         })}
       />
 
-      {/* 1. Hero Section */}
-      <section className="relative overflow-hidden pt-12 pb-16 bg-surface-deep border-b border-border-subtle/40">
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-accent/30 via-transparent to-transparent pointer-events-none" />
+      {/* 1. Hero Section with Ken Burns Cinematic Background */}
+      <section className="relative overflow-hidden pt-12 pb-16 min-h-[80vh] flex flex-col justify-center bg-surface-deep border-b border-border-subtle/40 isolate">
+        {/* Full-Bleed Background Image with Ken Burns Cinematic Effect */}
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          <Image
+            src="/posters/residential-bedroom-hero.png"
+            alt="Luxe Axis Master Bedroom Suite Interior Designers in Chennai"
+            fill
+            priority
+            className="object-cover animate-ken-burns opacity-40 scale-105"
+          />
+          {/* Ambient Gradient Overlay for High-Contrast Text Legibility */}
+          <div className="absolute inset-0 bg-gradient-to-r from-surface-deep via-surface-deep/90 to-surface-deep/60" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-surface-deep via-surface-deep/80 to-transparent" />
+        </div>
 
-        <Container>
+        <Container className="relative z-10">
           <Breadcrumbs
             path="/residential/bedroom"
             labels={{ bedroom: 'Bedroom Interiors' }}
           />
 
           <Stack gap={6} className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 w-fit">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 w-fit backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
               <span className="font-ui text-overline uppercase tracking-wider text-accent font-bold">
                 Designed for Rest. Designed for You.
               </span>
             </div>
 
-            <h1 className="font-display text-[length:var(--typography-display-font-size)] leading-[1.1] tracking-[var(--font-tracking-tight)] text-on-surface font-bold">
+            <h1 className="font-display text-[length:var(--typography-display-font-size)] leading-[1.08] tracking-[var(--font-tracking-tight)] text-on-surface font-bold drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
               Bedroom Interior Designers <br />
               <span className="text-accent">in Chennai</span>
             </h1>
 
-            <p className="text-[length:var(--typography-body-lg-font-size)] text-on-surface-2 font-medium leading-relaxed max-w-3xl">
+            <p className="text-[length:var(--typography-body-lg-font-size)] text-on-surface font-medium leading-relaxed max-w-3xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
               The bedroom is your sanctuary. Luxe Axis designs it with wardrobe
               integration, Gyproc false ceilings, and layered circadian
               lighting, all delivered in 45 days with a flat 10-year warranty.
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
-              <Button as="a" href="/book-audit" size="lg">
+              <Button
+                as="a"
+                href="/book-audit"
+                size="lg"
+                className="shadow-2xl"
+              >
                 Book Free Consultation
               </Button>
-              <Button as="a" href="/portfolio" variant="secondary" size="lg">
+              <Button
+                as="a"
+                href="/portfolio"
+                variant="secondary"
+                size="lg"
+                className="bg-surface-raised/90 border border-accent/30 backdrop-blur-md"
+              >
                 View Bedroom Projects →
               </Button>
             </div>
 
-            {/* Key Stats Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-8 border-t border-border-subtle/50">
-              <div>
+            {/* Hero Key Stats Bar with Liquid Glass Cards */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-8 border-t border-accent/20">
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   500+
                 </strong>
@@ -347,7 +399,7 @@ export default async function BedroomPage() {
                   Bedrooms
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   45 Days
                 </strong>
@@ -355,7 +407,7 @@ export default async function BedroomPage() {
                   Move-In Guarantee
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   10 Yr
                 </strong>
@@ -363,7 +415,7 @@ export default async function BedroomPage() {
                   Flat Warranty
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   3
                 </strong>
@@ -371,7 +423,7 @@ export default async function BedroomPage() {
                   Bedroom Types
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center col-span-2 sm:col-span-1">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   4.9 ★
                 </strong>
@@ -569,11 +621,11 @@ export default async function BedroomPage() {
         <div className="max-w-4xl mx-auto">
           <BeforeAfterSlider
             beforeImage={{
-              src: '/posters/pricing-axis.avif',
+              src: '/posters/renovation-bedroom-before.png',
               alt: 'Plain master bedroom before Luxe Axis transformation',
             }}
             afterImage={{
-              src: '/posters/hero.avif',
+              src: '/posters/renovation-bedroom-after.png',
               alt: 'Luxury master suite with wardrobe after Luxe Axis transformation',
             }}
           />

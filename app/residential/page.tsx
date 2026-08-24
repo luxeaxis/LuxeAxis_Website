@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { TestimonialBand } from '@/components/sections/CTASection';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import type { Metadata } from 'next';
@@ -11,7 +12,7 @@ import { Section } from '@/components/sections/Section';
 import { CTASection } from '@/components/sections/CTASection';
 import { ProcessSteps } from '@/components/sections/ProcessSteps';
 import { BeforeAfterSlider } from '@/components/BeforeAfterSlider';
-import { Faq } from '@/components/Faq';
+import { Faq, FaqJsonLd } from '@/components/Faq';
 import { canonicalFor } from '@/lib/seo/hreflang';
 import { serviceJsonLd } from '@/lib/seo/jsonLd';
 import {
@@ -24,10 +25,39 @@ import {
 const ROUTE = '/residential';
 
 export const metadata: Metadata = {
-  title: 'Turnkey Residential Interior Design in Chennai | Luxe Axis',
+  title: 'Turnkey Residential Interior Design in Chennai | Luxury Home Interiors | Luxe Axis',
   description:
-    'Three transparent investment tiers and 13 specialized service disciplines for complete home interiors, modular kitchens, wardrobes, and luxury villas in Chennai.',
+    'Complete turnkey home interior design in Chennai. 3 transparent tiers (Essential, Signature, Elite), German modular kitchens, custom wardrobes, 45-day guaranteed handover, and 10-year warranty.',
+  keywords: [
+    'residential interior designers chennai',
+    'turnkey home interiors chennai',
+    'luxury residential interior design',
+    'apartment interior designers chennai',
+    'villa interior design chennai',
+    'modular kitchen and wardrobe packages',
+  ],
   alternates: canonicalFor(ROUTE),
+  openGraph: {
+    title: 'Turnkey Residential Interior Design in Chennai | Luxe Axis',
+    description:
+      'Complete home interiors, German modular kitchens, custom wardrobes, 45-day guaranteed handover, and un-gated BOQ pricing.',
+    url: canonicalFor(ROUTE).canonical,
+    images: [
+      {
+        url: '/posters/residential-hub-hero.png',
+        width: 1200,
+        height: 630,
+        alt: 'Luxe Axis Residential Luxury Interiors Chennai',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Turnkey Residential Interior Design in Chennai | Luxe Axis',
+    description:
+      'Turnkey luxury home interiors in Chennai. 45-day handover, 10-year warranty, and un-gated BOQ pricing.',
+    images: ['/posters/residential-hub-hero.png'],
+  },
 };
 
 export default async function ResidentialPage() {
@@ -86,28 +116,41 @@ export default async function ResidentialPage() {
           url: ROUTE,
         })}
       />
+      <FaqJsonLd items={faqs} />
 
-      {/* 1. Hero Stage & Breadcrumbs */}
-      <section className="relative overflow-hidden pt-12 pb-16 bg-surface-deep border-b border-border-subtle/40">
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-accent/30 via-transparent to-transparent pointer-events-none" />
+      {/* 1. Hero Stage & Breadcrumbs with Ken Burns Cinematic Background */}
+      <section className="relative overflow-hidden pt-12 pb-16 min-h-[80vh] flex flex-col justify-center bg-surface-deep border-b border-border-subtle/40 isolate">
+        {/* Full-Bleed Background Image with Ken Burns Cinematic Effect */}
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          <Image
+            src="/posters/residential-hub-hero.png"
+            alt="Luxe Axis Turnkey Residential Interior Design Studio in Chennai"
+            fill
+            priority
+            className="object-cover animate-ken-burns opacity-40 scale-105"
+          />
+          {/* Ambient Gradient Overlay for High-Contrast Text Legibility */}
+          <div className="absolute inset-0 bg-gradient-to-r from-surface-deep via-surface-deep/90 to-surface-deep/60" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-surface-deep via-surface-deep/80 to-transparent" />
+        </div>
 
-        <Container>
+        <Container className="relative z-10">
           <Breadcrumbs path="/residential" />
 
           <Stack gap={6} className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 w-fit">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 w-fit backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
               <span className="font-ui text-overline uppercase tracking-wider text-accent font-bold">
                 Turnkey Residential Architectural Studio
               </span>
             </div>
 
-            <h1 className="font-display text-[length:var(--typography-display-font-size)] leading-[1.1] tracking-[var(--font-tracking-tight)] text-on-surface font-bold">
+            <h1 className="font-display text-[length:var(--typography-display-font-size)] leading-[1.08] tracking-[var(--font-tracking-tight)] text-on-surface font-bold drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
               Turnkey Residential <br />
               <span className="text-accent">Interior Design in Chennai</span>
             </h1>
 
-            <p className="text-[length:var(--typography-body-lg-font-size)] text-on-surface-2 font-medium leading-relaxed max-w-3xl">
+            <p className="text-[length:var(--typography-body-lg-font-size)] text-on-surface font-medium leading-relaxed max-w-3xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
               Three structured investment tiers and 13 specialized service
               disciplines for complete home interiors, modular kitchens,
               wardrobes, and luxury villas. Stated openly with transparent
@@ -116,20 +159,31 @@ export default async function ResidentialPage() {
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
-              <Button as="a" href="/book-audit" size="lg">
+              <Button
+                as="a"
+                href="/book-audit"
+                size="lg"
+                className="shadow-2xl"
+              >
                 Book Free Design Audit
               </Button>
-              <Button as="a" href="#calculator" variant="secondary" size="lg">
+              <Button
+                as="a"
+                href="#calculator"
+                variant="secondary"
+                size="lg"
+                className="bg-surface-raised/90 border border-accent/30 backdrop-blur-md"
+              >
                 Estimate Project Budget →
               </Button>
             </div>
 
-            {/* Key Stats Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-8 border-t border-border-subtle/50">
+            {/* Key Stats Bar with Liquid Glass Cards */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-8 border-t border-accent/20">
               {highlights.map((h) => (
                 <div
                   key={h.title}
-                  className="p-4 rounded-xl lx-liquid-glass-card border border-accent/20"
+                  className="p-4 rounded-xl lx-liquid-glass-card border border-accent/25 text-center"
                 >
                   <strong className="block font-display text-h3 text-accent font-bold">
                     {h.title}
@@ -353,11 +407,11 @@ export default async function ResidentialPage() {
         <div className="max-w-4xl mx-auto">
           <BeforeAfterSlider
             beforeImage={{
-              src: '/posters/persona-router.avif',
+              src: '/posters/apt-before-construction-raw.png',
               alt: 'Bare shell 3BHK flat before interior fit-out',
             }}
             afterImage={{
-              src: '/posters/portfolio.avif',
+              src: '/posters/apt-after-living-luxury.png',
               alt: 'Completed luxury 3BHK residential interior in Chennai',
             }}
           />

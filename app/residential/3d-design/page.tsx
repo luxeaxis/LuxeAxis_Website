@@ -11,143 +11,173 @@ import { JsonLd } from '@/components/JsonLd';
 import { ProcessSteps } from '@/components/sections/ProcessSteps';
 import { canonicalFor } from '@/lib/seo/hreflang';
 import { serviceJsonLd } from '@/lib/seo/jsonLd';
+import { HeroBackground } from '@/components/sections/HeroBackground';
+import { THREE_D_HERO_SLIDES } from '@/lib/content/heroSlides';
 
 const ROUTE = '/residential/3d-design';
 
 export const metadata: Metadata = {
-  title: '3D Interior Design in Chennai | Luxe Axis',
+  title: '3D Interior Design & 4K VR Walkthroughs in Chennai | Luxe Axis',
   description:
-    '3D interior design in Chennai. Walk through your new home in photorealistic 3D before any work begins. Free with every project, 45-day delivery, flat 10-year warranty.',
+    'Photorealistic 3D interior design and immersive 4K VR walkthroughs in Chennai. Preview lighting, textures, materials, and spatial scale with 100% CAD precision before building.',
+  keywords: [
+    '3d interior design in chennai',
+    '3d interior rendering services chennai',
+    'photorealistic vr walkthrough home interiors',
+    '3d architectural visualization chennai',
+    'virtual reality interior preview',
+  ],
   alternates: canonicalFor(ROUTE),
+  openGraph: {
+    title: '3D Interior Design & 4K VR Walkthroughs in Chennai | Luxe Axis',
+    description:
+      'Immersive 4K VR walkthroughs and photorealistic 3D simulations before construction begins.',
+    url: canonicalFor(ROUTE).canonical,
+    images: [
+      {
+        url: '/posters/residential-3d-design-hero.png',
+        width: 1200,
+        height: 630,
+        alt: 'Luxe Axis 3D VR Interior Design Chennai',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '3D Interior Design & VR Walkthroughs in Chennai | Luxe Axis',
+    description:
+      'Photorealistic 3D rendering and 4K virtual reality walkthroughs for Chennai homes.',
+    images: ['/posters/residential-3d-design-hero.png'],
+  },
 };
 
 export default async function ThreeDDesignPage() {
   const highlights = [
     {
-      title: 'Photorealistic Renders',
-      desc: 'V-Ray Ray-Traced Renders Indistinguishable from Real Photos',
+      title: 'V-Ray Ray-Tracing',
+      desc: 'Photorealistic Renders with Accurate Material Lighting Physics',
     },
     {
-      title: 'VR Walkthrough',
+      title: '360° VR Walkthrough',
       desc: 'Immersive Oculus VR Session at Our Flagship Studio',
     },
     {
-      title: 'Completely Free',
-      desc: '100% Complimentary Step Included in Every Project',
+      title: '100% Free Included',
+      desc: 'Complimentary Spatial Design Step in Every Project Tier',
     },
     {
       title: 'Unlimited Revisions',
-      desc: 'Modify Layouts, Colors & Finishes Until Fully Satisfied',
+      desc: 'Modify Layouts, Material Finishes & Lighting Until Satisfied',
     },
     {
-      title: 'Approval First Guarantee',
-      desc: 'Zero On-Site Work Starts Without Your Written Sign-Off',
+      title: 'Written Sign-Off',
+      desc: 'Zero On-Site Work Begins Without Your Prior Formal Approval',
     },
   ];
 
   const processSteps3D = [
     {
       num: '01',
-      title: 'Site Measurement & Survey',
-      desc: 'Our design team visits your home and records laser-guided measurements, existing fixtures, and structural constraints alongside room photography.',
-      image: '/posters/persona-router.avif',
+      title: 'Laser Site Survey & CAD Floor Plan',
+      desc: 'Our interior architects record laser-guided measurements, existing fixtures, and structural constraints to draft millimeter-precise AutoCAD floor plans.',
+      image: '/posters/service-vastu-tech.png',
     },
     {
       num: '02',
-      title: 'CAD Floor Plan & Layout',
-      desc: 'Technical architects draft precise CAD drawings. Furniture layouts, traffic flow, and structural constraints are resolved before any 3D work begins.',
-      image: '/posters/pricing-axis.avif',
+      title: '3D Spatial Modeling & Joinery',
+      desc: '3D spatial geometry is built in 3ds Max. Custom kitchen modules, wardrobe shutters, false ceiling coves, and furniture layouts are aligned to Vastu grids.',
+      image: '/posters/residential-3d-design-hero.png',
     },
     {
       num: '03',
-      title: 'Photorealistic 3D Renders',
-      desc: 'Photorealistic 3D renders are produced for every room showing exact materials, LED lighting, furniture, and custom fittings as they will appear in real life.',
-      image: '/posters/hero.avif',
+      title: 'V-Ray Photorealistic Rendering',
+      desc: 'V-Ray ray-tracing renders every room with exact material shaders, Italian marble reflections, veneer textures, and ambient LED cove lighting physics.',
+      image: '/posters/kitchen-hero-bg.png',
     },
     {
       num: '04',
-      title: 'Your Sign-Off & Execution',
-      desc: 'Review renders at our studio or VR session. Request any changes. Execution begins immediately after your formal approval.',
-      image: '/posters/portfolio.avif',
+      title: 'VR Walkthrough & Formal Sign-Off',
+      desc: 'Experience your future home in 360° VR at our flagship studio. Make instant material or layout swaps. Execution begins after your written sign-off.',
+      image: '/posters/tech-enabled-studio.png',
     },
   ];
 
   const freeVsCostly = {
     free3D: [
-      'Kitchen layout configuration & module swaps',
-      'Wardrobe shutter finish, color & handles',
-      'False ceiling cove pattern & LED positions',
-      'Flooring material & tile size selection',
-      'Wall paint shade, texture & wallpaper',
-      'Furniture placement & accent decor',
+      'Kitchen modular layout configuration & cabinet swaps',
+      'Wardrobe shutter finish, veneer texture & handle selection',
+      'False ceiling cove pattern & LED cove positions',
+      'Italian marble vs wooden flooring material choices',
+      'Wall paint shade, textured stucco & wallpaper accents',
+      'Furniture placement & custom lighting fixture positions',
     ],
     costlyExecution: [
-      'Dismantling installed modular cabinets',
-      'Relaying floor tiles & breaking screed',
-      'Repainting walls after carpentry work',
+      'Dismantling installed factory modular cabinets',
+      'Relaying floor tiles & re-screeding concrete',
+      'Repainting walls after custom carpentry work',
       'Rewiring electrical conduits for light positions',
       'Relocating plumbing outlets & drain pipes',
-      'Re-ordering custom imported materials',
+      'Re-ordering custom imported Italian marble or veneer',
     ],
   };
 
   const galleryProjects = [
     {
-      title: '3BHK Living Room Photorealistic 3D Render',
+      title: '3BHK Villa Living Room Photorealistic 3D Render',
       tag: 'Living Room 3D',
       location: 'Adyar, Chennai',
-      image: '/posters/hero.avif',
+      image: '/posters/residential-living-room-hero.png',
     },
     {
-      title: 'U-Kitchen 3D Spatial Visualisation',
+      title: 'Modular U-Kitchen 3D Spatial Visualisation',
       tag: 'Kitchen 3D',
       location: 'T. Nagar, Chennai',
-      image: '/posters/pricing-axis.avif',
+      image: '/posters/kitchen-layout-ushape.png',
     },
     {
-      title: 'Master Bedroom Suite 3D Design',
+      title: 'Luxury Master Bedroom Suite 3D Fit-Out Plan',
       tag: 'Bedroom 3D',
       location: 'Velachery, Chennai',
-      image: '/posters/portfolio.avif',
+      image: '/posters/residential-bedroom-hero.png',
     },
     {
-      title: 'Home Office & Executive Desk 3D Plan',
+      title: 'Bespoke Home Office & Teak Joinery 3D Plan',
       tag: 'Office 3D',
       location: 'Anna Nagar, Chennai',
-      image: '/posters/persona-router.avif',
+      image: '/posters/home-interiors-hero.png',
     },
   ];
 
   const whyChoose3D = [
     {
       num: '01',
-      title: 'Photorealistic, Not Cartoon Renders',
-      desc: 'Our renders use V-Ray software with real-world lighting physics, material shaders, and shadow depth. Finished rooms routinely match the 3D renders side by side.',
+      title: 'Photorealistic V-Ray Shader Depth',
+      desc: 'Our renders use V-Ray rendering software with real-world lighting physics, material shaders, and shadow depth. Finished rooms match the 3D renders side by side.',
     },
     {
       num: '02',
-      title: 'Unlimited Revisions Until You Approve',
-      desc: 'We revise the 3D design as many times as needed. Swap the floor tile, move the TV wall, or change the kitchen color at zero additional fee.',
+      title: 'Unlimited Free Design Revisions',
+      desc: 'We revise the 3D design as many times as needed. Swap floor tiles, adjust TV wall paneling, or change kitchen colors at zero extra fee.',
     },
     {
       num: '03',
-      title: 'VR Walkthrough at Our Flagship Studio',
-      desc: 'Visit our flagship studio for an immersive VR walkthrough of your home before it is built. Experience scale, ceiling height, and lighting in 360 degrees.',
+      title: 'Oculus VR 360° Walkthrough Session',
+      desc: 'Visit our flagship studio for an immersive VR walkthrough of your home before it is built. Experience spatial volume, ceiling height, and lighting in 360 degrees.',
     },
     {
       num: '04',
-      title: 'Execution Starts Only After Your Sign-Off',
+      title: 'Zero On-Site Work Without Sign-Off',
       desc: 'No material is ordered, no work begins, and no crew is deployed until you give formal written approval on the final 3D design renders.',
     },
     {
       num: '05',
-      title: 'Included Free in Every Project',
-      desc: 'Luxe Axis does not charge extra for 3D visualization. It is an integral, non-negotiable step included complimentary with every interior project.',
+      title: 'Included Free in Every Interior Tier',
+      desc: 'Luxe Axis does not charge extra for 3D visualization. It is an integral, non-negotiable step included complimentary with every residential interior project.',
     },
     {
       num: '06',
-      title: 'Post-Installation Care & 10-Year Warranty',
-      desc: 'Our commitment extends past handover. Every project receives dedicated post-installation snagging and support backed by our flat 10-year warranty.',
+      title: 'Millimeter-Accurate Working Drawings',
+      desc: 'Approved 3D renders translate directly into 2D CAD working drawings, ensuring factory joinery and site teams build to exact millimeter specs.',
     },
   ];
 
@@ -195,47 +225,60 @@ export default async function ThreeDDesignPage() {
         })}
       />
 
-      {/* 1. Hero Section */}
-      <section className="relative overflow-hidden pt-12 pb-16 bg-surface-deep border-b border-border-subtle/40">
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-accent/30 via-transparent to-transparent pointer-events-none" />
+      {/* 1. Hero Section with Ken Burns Cinematic Background */}
+      <section className="relative overflow-hidden pt-12 pb-16 min-h-[82vh] flex flex-col justify-center bg-surface-deep border-b border-border-subtle/40 isolate">
+        {/* Full-Bleed Background with Ken Burns Animated 3D Interior Renders */}
+        <HeroBackground slides={THREE_D_HERO_SLIDES} overlay="grid" />
 
-        <Container>
+        <Container className="relative z-10">
           <Breadcrumbs
             path="/residential/3d-design"
             labels={{ '3d-design': '3D Interior Design' }}
           />
 
           <Stack gap={6} className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 w-fit">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/15 border border-accent/40 w-fit backdrop-blur-md shadow-lg">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
               <span className="font-ui text-overline uppercase tracking-wider text-accent font-bold">
-                See It Before You Build It
+                Photorealistic VR Interior Visualisation
               </span>
             </div>
 
-            <h1 className="font-display text-[length:var(--typography-display-font-size)] leading-[1.1] tracking-[var(--font-tracking-tight)] text-on-surface font-bold">
-              3D Interior Design <br />
+            <h1 className="font-display text-[length:var(--typography-display-font-size)] leading-[1.08] tracking-[var(--font-tracking-tight)] text-on-surface font-bold drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
+              3D Interior Design & VR <br />
               <span className="text-accent">in Chennai</span>
             </h1>
 
-            <p className="text-[length:var(--typography-body-lg-font-size)] text-on-surface-2 font-medium leading-relaxed max-w-3xl">
-              Walk through your new home in photorealistic 3D before any work
-              begins. Approve every room, material, and fitting. Free with every
-              Luxe Axis project. 45-day delivery guarantee.
+            <p className="text-[length:var(--typography-body-lg-font-size)] text-on-surface font-medium leading-relaxed max-w-3xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+              Walk through your new home in photorealistic V-Ray 3D before any
+              work begins. Approve every material, lighting cove, and custom
+              joinery detail. Free with every Luxe Axis project tier with a
+              45-day delivery guarantee.
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
-              <Button as="a" href="/book-audit" size="lg">
+              <Button
+                as="a"
+                href="/book-audit"
+                size="lg"
+                className="shadow-2xl"
+              >
                 Book Free 3D Session
               </Button>
-              <Button as="a" href="/portfolio" variant="secondary" size="lg">
+              <Button
+                as="a"
+                href="/portfolio"
+                variant="secondary"
+                size="lg"
+                className="bg-surface-raised/90 border border-accent/30 backdrop-blur-md"
+              >
                 Visit VR Studio →
               </Button>
             </div>
 
-            {/* Key Stats Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-8 border-t border-border-subtle/50">
-              <div>
+            {/* Hero Key Stats Bar with Liquid Glass Cards */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-8 border-t border-accent/20">
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   10K+
                 </strong>
@@ -243,7 +286,7 @@ export default async function ThreeDDesignPage() {
                   3D Designs Delivered
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   Free
                 </strong>
@@ -251,7 +294,7 @@ export default async function ThreeDDesignPage() {
                   Included in Every Project
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   5 Days
                 </strong>
@@ -259,7 +302,7 @@ export default async function ThreeDDesignPage() {
                   First Renders
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   45 Days
                 </strong>
@@ -267,7 +310,7 @@ export default async function ThreeDDesignPage() {
                   Delivery Guarantee
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center col-span-2 sm:col-span-1">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   3
                 </strong>

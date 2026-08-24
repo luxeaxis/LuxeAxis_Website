@@ -17,10 +17,38 @@ import { serviceJsonLd } from '@/lib/seo/jsonLd';
 const ROUTE = '/residential/home-interiors';
 
 export const metadata: Metadata = {
-  title: 'Home Interior Designers in Chennai | Luxe Axis Complete Interiors',
+  title: 'Complete Home Interior Designers in Chennai | Luxe Axis Turnkey Interiors',
   description:
-    "Chennai's top home interior designers. Turnkey 2BHK, 3BHK, 4BHK villa & penthouse interiors. Flat 10-year warranty, 45-day move-in guarantee, post-install care, and fixed transparent pricing.",
+    "Chennai's top home interior designers. Turnkey 2BHK, 3BHK, 4BHK apartments, villas & penthouse interiors. Flat 10-year warranty, 45-day move-in guarantee, and un-gated BOQ pricing.",
+  keywords: [
+    'home interior designers in chennai',
+    'complete home interiors chennai',
+    'house interior design company chennai',
+    'turnkey residential interior contractors',
+    'best interior designers in chennai for home',
+  ],
   alternates: canonicalFor(ROUTE),
+  openGraph: {
+    title: 'Complete Home Interior Designers in Chennai | Luxe Axis',
+    description:
+      'Turnkey residential interior architecture for apartments and villas in Chennai with 45-day guaranteed handover.',
+    url: canonicalFor(ROUTE).canonical,
+    images: [
+      {
+        url: '/posters/home-interiors-hero.png',
+        width: 1200,
+        height: 630,
+        alt: 'Luxe Axis Complete Home Interiors Chennai',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Home Interior Designers in Chennai | Luxe Axis',
+    description:
+      'Turnkey 2BHK, 3BHK, 4BHK and villa interiors with 45-day delivery guarantee.',
+    images: ['/posters/home-interiors-hero.png'],
+  },
 };
 
 export default async function HomeInteriorsPage() {
@@ -51,7 +79,7 @@ export default async function HomeInteriorsPage() {
     {
       title: 'Curated Living Spaces',
       tag: 'Living Room',
-      image: '/posters/hero.avif',
+      image: '/posters/room-living-room.png',
       href: '/residential/living-room',
       specs: [
         'Gyproc false ceiling with magnetic LED cove lighting',
@@ -62,7 +90,7 @@ export default async function HomeInteriorsPage() {
     {
       title: 'Restful Master Suites',
       tag: 'Bedroom',
-      image: '/posters/portfolio.avif',
+      image: '/posters/room-master-bedroom.png',
       href: '/residential/bedroom',
       specs: [
         'Floor-to-ceiling sliding glass wardrobes with sensor LEDs',
@@ -73,7 +101,7 @@ export default async function HomeInteriorsPage() {
     {
       title: 'Precision-Built Kitchens',
       tag: 'Modular Kitchen',
-      image: '/posters/pricing-axis.avif',
+      image: '/posters/room-modular-kitchen.png',
       href: '/residential/modular-kitchen',
       specs: [
         'BWP boiling-water-proof marine plywood carcass',
@@ -84,7 +112,7 @@ export default async function HomeInteriorsPage() {
     {
       title: 'Sacred Spaces, Crafted',
       tag: 'Pooja Room',
-      image: '/posters/persona-router.avif',
+      image: '/posters/room-pooja-room.png',
       href: '/residential/pooja-room',
       specs: [
         'Vastu-Tech aligned brass & backlit onyx mandaps',
@@ -95,7 +123,7 @@ export default async function HomeInteriorsPage() {
     {
       title: 'Playful. Safe. Built to Grow.',
       tag: 'Kids Room',
-      image: '/posters/portfolio.avif',
+      image: '/posters/room-kids-room.png',
       href: '/residential/bedroom',
       specs: [
         'Non-toxic anti-scratch laminate & soft-edge joinery',
@@ -106,7 +134,7 @@ export default async function HomeInteriorsPage() {
     {
       title: 'Engineered to Store More',
       tag: 'Wardrobe & Storage',
-      image: '/posters/hero.avif',
+      image: '/posters/room-wardrobe-storage.png',
       href: '/residential/wardrobe',
       specs: [
         'Custom walk-in wardrobe suites & bi-fold glass doors',
@@ -152,25 +180,25 @@ export default async function HomeInteriorsPage() {
       title: 'Full 3BHK Home Transformation',
       tag: 'Complete 3BHK',
       location: 'Adyar, Chennai',
-      image: '/posters/hero.avif',
+      image: '/posters/project-3bhk-adyar.png',
     },
     {
       title: 'Modern 2BHK Full-Home Interior',
       tag: '2BHK Complete',
       location: 'T. Nagar, Chennai',
-      image: '/posters/portfolio.avif',
+      image: '/posters/project-2bhk-tnagar.png',
     },
     {
       title: 'Luxury 4BHK Penthouse Interior',
       tag: '4BHK Luxury',
       location: 'OMR, Chennai',
-      image: '/posters/pricing-axis.avif',
+      image: '/posters/project-4bhk-penthouse-omr.png',
     },
     {
       title: 'Sprawling Full Villa Interior',
       tag: 'Villa Project',
       location: 'Velachery, Chennai',
-      image: '/posters/persona-router.avif',
+      image: '/posters/project-villa-velachery.png',
     },
   ];
 
@@ -243,27 +271,39 @@ export default async function HomeInteriorsPage() {
         })}
       />
 
-      {/* 1. Hero Section */}
-      <section className="relative overflow-hidden pt-12 pb-16 bg-surface-deep border-b border-border-subtle/40">
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-accent/30 via-transparent to-transparent pointer-events-none" />
+      {/* 1. Hero Section with Ken Burns Cinematic Background */}
+      <section className="relative overflow-hidden pt-12 pb-16 min-h-[80vh] flex flex-col justify-center bg-surface-deep border-b border-border-subtle/40 isolate">
+        {/* Full-Bleed Background Image with Ken Burns Cinematic Effect */}
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          <Image
+            src="/posters/home-interiors-hero.png"
+            alt="Luxe Axis Complete Luxury Home Interior Design in Chennai"
+            fill
+            priority
+            className="object-cover animate-ken-burns opacity-40 scale-105"
+          />
+          {/* Ambient Gradient Overlay for High Contrast Text Legibility */}
+          <div className="absolute inset-0 bg-gradient-to-r from-surface-deep via-surface-deep/90 to-surface-deep/60" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-surface-deep via-surface-deep/80 to-transparent" />
+        </div>
 
-        <Container>
+        <Container className="relative z-10">
           <Breadcrumbs path="/residential/home-interiors" />
 
           <Stack gap={6} className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 w-fit">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 w-fit backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
               <span className="font-ui text-overline uppercase tracking-wider text-accent font-bold">
                 Chennai&apos;s Complete Home Interior Specialists
               </span>
             </div>
 
-            <h1 className="font-display text-[length:var(--typography-display-font-size)] leading-[1.1] tracking-[var(--font-tracking-tight)] text-on-surface font-bold">
+            <h1 className="font-display text-[length:var(--typography-display-font-size)] leading-[1.08] tracking-[var(--font-tracking-tight)] text-on-surface font-bold drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
               Home Interior Designers <br />
               <span className="text-accent">in Chennai</span>
             </h1>
 
-            <p className="text-[length:var(--typography-body-lg-font-size)] text-on-surface-2 font-medium leading-relaxed max-w-3xl">
+            <p className="text-[length:var(--typography-body-lg-font-size)] text-on-surface font-medium leading-relaxed max-w-3xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
               Every room designed as one unified home. Living room, modular
               kitchens, bedrooms, false ceilings, and bespoke wardrobes. 10,000+
               complete homes delivered across Chennai with 45-day move-in and
@@ -271,17 +311,28 @@ export default async function HomeInteriorsPage() {
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
-              <Button as="a" href="/book-audit" size="lg">
+              <Button
+                as="a"
+                href="/book-audit"
+                size="lg"
+                className="shadow-2xl"
+              >
                 Book Free Site Visit
               </Button>
-              <Button as="a" href="/portfolio" variant="secondary" size="lg">
+              <Button
+                as="a"
+                href="/portfolio"
+                variant="secondary"
+                size="lg"
+                className="bg-surface-raised/90 border border-accent/30 backdrop-blur-md"
+              >
                 View Home Projects →
               </Button>
             </div>
 
-            {/* Hero Key Stats Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-8 border-t border-border-subtle/50">
-              <div>
+            {/* Hero Key Stats Bar with Liquid Glass Cards */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-8 border-t border-accent/20">
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   10,000+
                 </strong>
@@ -289,7 +340,7 @@ export default async function HomeInteriorsPage() {
                   Homes Delivered
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   45 Days
                 </strong>
@@ -297,7 +348,7 @@ export default async function HomeInteriorsPage() {
                   Move-In Guarantee
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   10 Yr
                 </strong>
@@ -305,7 +356,7 @@ export default async function HomeInteriorsPage() {
                   Flat Warranty
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   4.9 ★
                 </strong>
@@ -313,7 +364,7 @@ export default async function HomeInteriorsPage() {
                   Google Rating
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center col-span-2 sm:col-span-1">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   50+
                 </strong>
@@ -378,10 +429,16 @@ export default async function HomeInteriorsPage() {
             </div>
           </Stack>
 
-          <div className="relative rounded-2xl overflow-hidden border border-accent/30 aspect-[4/3] shadow-2xl group">
+          {/* 16/9, not the 4/3 this slot used to be. The image is 889x486 and
+              `object-cover` in a 4/3 box crops ~27% off each side — which here
+              means losing the entryway on the left and the pooja mandap and
+              consultation desk on the right. Those are the parts that make the
+              picture argue "every room, one studio" rather than "a living
+              room", so the frame follows the photograph. */}
+          <div className="relative rounded-2xl overflow-hidden border border-accent/30 aspect-[16/9] shadow-2xl group">
             <Image
-              src="/posters/hero.avif"
-              alt="Complete home interior design by Luxe Axis"
+              src="/posters/home-interiors-every-room.png"
+              alt="Open-plan show home with the entryway, living room, dining area, kitchen, bedroom and a carved teak pooja mandap all visible in one view, while two designers review floor plans and material samples at a consultation desk."
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -603,12 +660,12 @@ export default async function HomeInteriorsPage() {
         <div className="max-w-4xl mx-auto">
           <BeforeAfterSlider
             beforeImage={{
-              src: '/posters/persona-router.avif',
-              alt: 'Bare 3BHK apartment before interior design execution',
+              src: '/posters/home-transformation-before.png',
+              alt: 'Bare 3BHK apartment shell with raw concrete walls in Adyar, Chennai before interior execution',
             }}
             afterImage={{
-              src: '/posters/hero.avif',
-              alt: 'Complete luxury 3BHK interior transformation after execution',
+              src: '/posters/home-transformation-after.png',
+              alt: 'Completed luxury 3BHK interior with statuario marble and false ceiling in Adyar, Chennai',
             }}
           />
           <p className="text-center text-small text-on-surface-muted mt-3">

@@ -16,10 +16,39 @@ import { serviceJsonLd } from '@/lib/seo/jsonLd';
 const ROUTE = '/residential/apartments';
 
 export const metadata: Metadata = {
-  title: 'Interior Design for Apartments in Chennai | Luxe Axis',
+  title: 'Apartment Interior Designers in Chennai | 2BHK, 3BHK & 4BHK Flats | Luxe Axis',
   description:
-    'Expert apartment interior design in Chennai. 2BHK to 4BHK flat interiors, space-optimised layouts, fixed transparent pricing, 45-day move-in guarantee, and flat 10-year warranty.',
+    'Chennai’s specialist apartment interior designers. Space-optimised modular layouts for 2BHK, 3BHK, and 4BHK flats with itemized BOQ pricing, 45-day handover, and 10-year warranty.',
+  keywords: [
+    'apartment interior designers in chennai',
+    '2bhk interior design cost in chennai',
+    '3bhk flat interior design chennai',
+    '4bhk luxury apartment interiors',
+    'compact apartment space optimization chennai',
+    'gated community flat interiors chennai',
+  ],
   alternates: canonicalFor(ROUTE),
+  openGraph: {
+    title: 'Apartment Interior Designers in Chennai | 2BHK, 3BHK & 4BHK Flats',
+    description:
+      'Precision apartment interior architecture for 2BHK to 4BHK flats with 45-day guaranteed handover and un-gated BOQ pricing.',
+    url: canonicalFor(ROUTE).canonical,
+    images: [
+      {
+        url: '/posters/residential-apartments-hero.png',
+        width: 1200,
+        height: 630,
+        alt: 'Luxe Axis Apartment Interior Designers Chennai',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Apartment Interior Designers in Chennai | Luxe Axis',
+    description:
+      'Complete 2BHK/3BHK/4BHK flat interiors with 45-day delivery and 10-year warranty.',
+    images: ['/posters/residential-apartments-hero.png'],
+  },
 };
 
 export default async function ApartmentsPage() {
@@ -118,25 +147,25 @@ export default async function ApartmentsPage() {
       title: 'Premium 3BHK Apartment Interior',
       tag: '3BHK Full Interior',
       location: 'Adyar, Chennai',
-      image: '/posters/hero.avif',
+      image: '/posters/apt-project-3bhk-adyar.png',
     },
     {
       title: 'Contemporary 2BHK Space-Optimized Flat',
       tag: '2BHK Living Room',
       location: 'T. Nagar, Chennai',
-      image: '/posters/portfolio.avif',
+      image: '/posters/project-2bhk-tnagar.png',
     },
     {
       title: 'Ergonomic Modular Kitchen in 2BHK',
       tag: 'Apartment Kitchen',
       location: 'Velachery, Chennai',
-      image: '/posters/pricing-axis.avif',
+      image: '/posters/residential-modular-kitchen-hero.png',
     },
     {
       title: 'Luxury 4BHK Master Bedroom Suite',
       tag: '4BHK Master Suite',
       location: 'Anna Nagar, Chennai',
-      image: '/posters/persona-router.avif',
+      image: '/posters/residential-bedroom-hero.png',
     },
   ];
 
@@ -236,47 +265,70 @@ export default async function ApartmentsPage() {
         })}
       />
 
-      {/* 1. Hero Section */}
-      <section className="relative overflow-hidden pt-12 pb-16 bg-surface-deep border-b border-border-subtle/40">
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-accent/30 via-transparent to-transparent pointer-events-none" />
+      {/* 1. Hero Section with Ken Burns Cinematic Background */}
+      <section className="relative overflow-hidden pt-12 pb-16 min-h-[80vh] flex flex-col justify-center bg-surface-deep border-b border-border-subtle/40 isolate">
+        {/* Full-Bleed Background Image with Ken Burns Cinematic Effect */}
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          <Image
+            src="/posters/residential-apartments-hero.png"
+            alt="Luxe Axis Interior Design for Apartments in Chennai"
+            fill
+            priority
+            className="object-cover animate-ken-burns opacity-40 scale-105"
+          />
+          {/* Ambient Gradient Overlay for High-Contrast Text Legibility */}
+          <div className="absolute inset-0 bg-gradient-to-r from-surface-deep via-surface-deep/90 to-surface-deep/60" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-surface-deep via-surface-deep/80 to-transparent" />
+        </div>
 
-        <Container>
+        <Container className="relative z-10">
           <Breadcrumbs
             path="/residential/apartments"
             labels={{ apartments: 'Apartment Interiors' }}
           />
 
           <Stack gap={6} className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 w-fit">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 w-fit backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
               <span className="font-ui text-overline uppercase tracking-wider text-accent font-bold">
                 Every Square Foot Counted
               </span>
             </div>
 
-            <h1 className="font-display text-[length:var(--typography-display-font-size)] leading-[1.1] tracking-[var(--font-tracking-tight)] text-on-surface font-bold">
+            <h1 className="font-display text-[length:var(--typography-display-font-size)] leading-[1.08] tracking-[var(--font-tracking-tight)] text-on-surface font-bold drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
               Interior Design for Apartments <br />
               <span className="text-accent">in Chennai</span>
             </h1>
 
-            <p className="text-[length:var(--typography-body-lg-font-size)] text-on-surface-2 font-medium leading-relaxed max-w-3xl">
+            <p className="text-[length:var(--typography-body-lg-font-size)] text-on-surface font-medium leading-relaxed max-w-3xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
               Space-optimised apartment interiors from 2BHK to 4BHK. Fixed
               price, 45-day move-in guarantee, and a flat 10-year warranty on
               every cabinet, ceiling, and finish.
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
-              <Button as="a" href="/book-audit" size="lg">
+              <Button
+                as="a"
+                href="/book-audit"
+                size="lg"
+                className="shadow-2xl"
+              >
                 Get Free Consultation
               </Button>
-              <Button as="a" href="/portfolio" variant="secondary" size="lg">
+              <Button
+                as="a"
+                href="/portfolio"
+                variant="secondary"
+                size="lg"
+                className="bg-surface-raised/90 border border-accent/30 backdrop-blur-md"
+              >
                 See Apartment Projects →
               </Button>
             </div>
 
-            {/* Key Stats Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-8 border-t border-border-subtle/50">
-              <div>
+            {/* Hero Key Stats Bar with Liquid Glass Cards */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-8 border-t border-accent/20">
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   5,000+
                 </strong>
@@ -284,7 +336,7 @@ export default async function ApartmentsPage() {
                   Flats Designed
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   45 Days
                 </strong>
@@ -292,7 +344,7 @@ export default async function ApartmentsPage() {
                   Move-In Guarantee
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   10 Yr
                 </strong>
@@ -300,7 +352,7 @@ export default async function ApartmentsPage() {
                   Flat Warranty
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   4.9 ★
                 </strong>
@@ -308,7 +360,7 @@ export default async function ApartmentsPage() {
                   Google Rating
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center col-span-2 sm:col-span-1">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   200+
                 </strong>
@@ -420,8 +472,8 @@ export default async function ApartmentsPage() {
 
           <div className="relative rounded-2xl overflow-hidden border border-accent/30 aspect-[4/5] shadow-2xl group">
             <Image
-              src="/posters/portfolio.avif"
-              alt="Apartment space optimization design by Luxe Axis"
+              src="/posters/apartment-expertise-chennai.png"
+              alt="Apartment space optimization design by Luxe Axis in Chennai"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -486,12 +538,12 @@ export default async function ApartmentsPage() {
         <div className="max-w-4xl mx-auto">
           <BeforeAfterSlider
             beforeImage={{
-              src: '/posters/pricing-axis.avif',
-              alt: 'Bare Chennai apartment before interior design execution',
+              src: '/posters/dslr-apt-before.png',
+              alt: 'Bare Chennai apartment before interior design execution shot on Sony alpha camera',
             }}
             afterImage={{
-              src: '/posters/portfolio.avif',
-              alt: 'Complete apartment interior design by Luxe Axis',
+              src: '/posters/dslr-apt-after.png',
+              alt: 'Complete luxury apartment interior design by Luxe Axis shot on Sony alpha camera',
             }}
           />
           <p className="text-center text-small text-on-surface-muted mt-3">

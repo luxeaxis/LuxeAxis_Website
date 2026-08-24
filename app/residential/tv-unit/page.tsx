@@ -17,10 +17,38 @@ import { serviceJsonLd } from '@/lib/seo/jsonLd';
 const ROUTE = '/residential/tv-unit';
 
 export const metadata: Metadata = {
-  title: 'TV Unit Design in Chennai | Luxe Axis',
+  title: 'Custom TV Unit & Entertainment Wall Designers in Chennai | Luxe Axis',
   description:
-    'Custom TV unit design in Chennai. Floating panels, backlit media walls, floor-to-ceiling modular units. BWR marine ply, Hettich hardware. 45-day delivery, flat 10-year warranty.',
+    'Custom TV unit and media wall design in Chennai. Floating consoles, fluted charcoal louvers, backlit acoustic panels, Italian marble backdrops, and 10-year warranty.',
+  keywords: [
+    'tv unit interior design in chennai',
+    'modern floating tv unit chennai',
+    'fluted panel tv unit design',
+    'backlit onyx tv wall chennai',
+    'living room entertainment center designers',
+  ],
   alternates: canonicalFor(ROUTE),
+  openGraph: {
+    title: 'Custom TV Unit & Entertainment Wall Designers in Chennai | Luxe Axis',
+    description:
+      'Floating consoles, fluted louvers, backlit panels, and Italian marble backdrops with 45-day guaranteed delivery.',
+    url: canonicalFor(ROUTE).canonical,
+    images: [
+      {
+        url: '/posters/residential-tv-unit-hero.png',
+        width: 1200,
+        height: 630,
+        alt: 'Luxe Axis Custom TV Unit Design Chennai',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Custom TV Unit Designers in Chennai | Luxe Axis',
+    description:
+      'Floating consoles, backlit acoustic panels, and Italian marble TV walls.',
+    images: ['/posters/residential-tv-unit-hero.png'],
+  },
 };
 
 export default async function TvUnitPage() {
@@ -82,7 +110,7 @@ export default async function TvUnitPage() {
         'Storage cabinet with soft-close Hettich hardware',
         'Ideal for rooms with 9 to 10 ft walls',
       ],
-      image: '/posters/persona-router.avif',
+      image: '/posters/tv-unit-floating-minimalist.png',
     },
     {
       tag: 'Maximum Storage',
@@ -95,7 +123,7 @@ export default async function TvUnitPage() {
         'Integrated cable management channels',
         'Best for rooms with 10 ft plus slab height',
       ],
-      image: '/posters/portfolio.avif',
+      image: '/posters/tv-unit-fluted-walnut.png',
     },
     {
       tag: 'Fully Configurable',
@@ -108,7 +136,7 @@ export default async function TvUnitPage() {
         'Asymmetric compositions for editorial looks',
         'Hettich & Hafele hardware standard',
       ],
-      image: '/posters/pricing-axis.avif',
+      image: '/posters/tv-unit-rotary-partition.png',
     },
     {
       tag: 'Luxury & Villas',
@@ -121,7 +149,7 @@ export default async function TvUnitPage() {
         'Tunable white 2700K to 6500K available',
         'Smart dimmer scene control compatible',
       ],
-      image: '/posters/hero.avif',
+      image: '/posters/tv-unit-backlit-onyx.png',
     },
   ];
 
@@ -166,25 +194,25 @@ export default async function TvUnitPage() {
       title: 'Backlit Media Wall in 4BHK Living Suite',
       tag: 'Backlit Media Wall',
       location: 'Adyar, Chennai',
-      image: '/posters/hero.avif',
+      image: '/posters/tv-unit-backlit-onyx.png',
     },
     {
       title: 'Floor-to-Ceiling Modular Media Wall',
       tag: 'Floor to Ceiling',
       location: 'Velachery, Chennai',
-      image: '/posters/portfolio.avif',
+      image: '/posters/tv-unit-fluted-walnut.png',
     },
     {
       title: 'Floating TV Panel with Cove LED',
       tag: 'Floating Panel',
       location: 'OMR, Chennai',
-      image: '/posters/persona-router.avif',
+      image: '/posters/tv-unit-floating-minimalist.png',
     },
     {
-      title: 'Modular TV Wall with Open Shelves',
+      title: 'Rotary Partition Media Wall',
       tag: 'Modular Wall',
       location: 'Anna Nagar, Chennai',
-      image: '/posters/pricing-axis.avif',
+      image: '/posters/tv-unit-rotary-partition.png',
     },
   ];
 
@@ -284,30 +312,42 @@ export default async function TvUnitPage() {
         })}
       />
 
-      {/* 1. Hero Section */}
-      <section className="relative overflow-hidden pt-12 pb-16 bg-surface-deep border-b border-border-subtle/40">
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-accent/30 via-transparent to-transparent pointer-events-none" />
+      {/* 1. Hero Section with Ken Burns Cinematic Background */}
+      <section className="relative overflow-hidden pt-12 pb-16 min-h-[80vh] flex flex-col justify-center bg-surface-deep border-b border-border-subtle/40 isolate">
+        {/* Full-Bleed Background Image with Ken Burns Cinematic Effect */}
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          <Image
+            src="/posters/residential-tv-unit-hero.png"
+            alt="Luxe Axis TV Unit & Media Wall Interior Designers in Chennai"
+            fill
+            priority
+            className="object-cover animate-ken-burns opacity-40 scale-105"
+          />
+          {/* Ambient Gradient Overlay for High-Contrast Text Legibility */}
+          <div className="absolute inset-0 bg-gradient-to-r from-surface-deep via-surface-deep/90 to-surface-deep/60" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-surface-deep via-surface-deep/80 to-transparent" />
+        </div>
 
-        <Container>
+        <Container className="relative z-10">
           <Breadcrumbs
             path="/residential/tv-unit"
             labels={{ 'tv-unit': 'TV Unit Design' }}
           />
 
           <Stack gap={6} className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 w-fit">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 w-fit backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
               <span className="font-ui text-overline uppercase tracking-wider text-accent font-bold">
                 Chennai&apos;s Custom TV Unit Studio
               </span>
             </div>
 
-            <h1 className="font-display text-[length:var(--typography-display-font-size)] leading-[1.1] tracking-[var(--font-tracking-tight)] text-on-surface font-bold">
+            <h1 className="font-display text-[length:var(--typography-display-font-size)] leading-[1.08] tracking-[var(--font-tracking-tight)] text-on-surface font-bold drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
               TV Unit Design <br />
               <span className="text-accent">in Chennai</span>
             </h1>
 
-            <p className="text-[length:var(--typography-body-lg-font-size)] text-on-surface-2 font-medium leading-relaxed max-w-3xl">
+            <p className="text-[length:var(--typography-body-lg-font-size)] text-on-surface font-medium leading-relaxed max-w-3xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
               Every room revolves around it. Custom floating panels, backlit
               media walls and floor-to-ceiling modular TV units built for
               Chennai homes. 8,000+ units delivered. 45-day guarantee, flat
@@ -315,17 +355,28 @@ export default async function TvUnitPage() {
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
-              <Button as="a" href="/book-audit" size="lg">
+              <Button
+                as="a"
+                href="/book-audit"
+                size="lg"
+                className="shadow-2xl"
+              >
                 Book Free TV Unit Consultation
               </Button>
-              <Button as="a" href="/portfolio" variant="secondary" size="lg">
+              <Button
+                as="a"
+                href="/portfolio"
+                variant="secondary"
+                size="lg"
+                className="bg-surface-raised/90 border border-accent/30 backdrop-blur-md"
+              >
                 View TV Unit Projects →
               </Button>
             </div>
 
-            {/* Key Stats Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-8 border-t border-border-subtle/50">
-              <div>
+            {/* Hero Key Stats Bar with Liquid Glass Cards */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-8 border-t border-accent/20">
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   8,000+
                 </strong>
@@ -333,7 +384,7 @@ export default async function TvUnitPage() {
                   TV Units Built
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   45 Days
                 </strong>
@@ -341,7 +392,7 @@ export default async function TvUnitPage() {
                   Build Guarantee
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   10 Yr
                 </strong>
@@ -349,7 +400,7 @@ export default async function TvUnitPage() {
                   Flat Warranty
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   4.9 ★
                 </strong>
@@ -357,7 +408,7 @@ export default async function TvUnitPage() {
                   Google Rating
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center col-span-2 sm:col-span-1">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   3+
                 </strong>
@@ -573,11 +624,11 @@ export default async function TvUnitPage() {
         <div className="max-w-4xl mx-auto">
           <BeforeAfterSlider
             beforeImage={{
-              src: '/posters/persona-router.avif',
+              src: '/posters/living-room-before-new.png',
               alt: 'Plain living room wall before TV unit installation',
             }}
             afterImage={{
-              src: '/posters/hero.avif',
+              src: '/posters/living-room-after-new.png',
               alt: 'Completed backlit media wall TV unit by Luxe Axis in Velachery',
             }}
           />

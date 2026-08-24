@@ -16,10 +16,39 @@ import { serviceJsonLd } from '@/lib/seo/jsonLd';
 const ROUTE = '/residential/renovation';
 
 export const metadata: Metadata = {
-  title: 'Home Renovation in Chennai | Luxe Axis Interiors',
+  title: 'Luxury Home Renovation & Remodeling Contractors in Chennai | Luxe Axis',
   description:
-    'Complete home renovation in Chennai. Old home to new in 45 days. Fixed price, live-in structural & interior renovation, flat 10-year warranty. Free site visit.',
+    'Complete residential home renovation and structural interior remodeling in Chennai. Fixed-price BOQ, turnkey execution, 45-day handover guarantee, and flat 10-year warranty.',
+  keywords: [
+    'home renovation contractors in chennai',
+    'house remodeling services chennai',
+    'apartment renovation interior designers',
+    'old house renovation chennai cost',
+    'civil and interior renovation packages',
+    'turnkey home remodeling chennai',
+  ],
   alternates: canonicalFor(ROUTE),
+  openGraph: {
+    title: 'Luxury Home Renovation & Remodeling in Chennai | Luxe Axis',
+    description:
+      'Complete home remodeling with fixed-price BOQs, structural upgrades, and 45-day guaranteed handover.',
+    url: canonicalFor(ROUTE).canonical,
+    images: [
+      {
+        url: '/posters/residential-renovation-hero.png',
+        width: 1200,
+        height: 630,
+        alt: 'Luxe Axis Luxury Home Renovation Chennai',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Home Renovation Contractors in Chennai | Luxe Axis',
+    description:
+      'Full home remodeling with fixed-price BOQs and 10-year warranty.',
+    images: ['/posters/residential-renovation-hero.png'],
+  },
 };
 
 export default async function RenovationPage() {
@@ -51,22 +80,22 @@ export default async function RenovationPage() {
       tag: 'Kitchen Renovation',
       title: 'Old Slab Kitchen to Modular',
       desc: 'Existing brick slab counter removed, full modular kitchen installed with soft-close drawers, Hettich hardware, and granite top in 14 days.',
-      beforeImg: '/posters/persona-router.avif',
-      afterImg: '/posters/pricing-axis.avif',
+      beforeImg: '/posters/renovation-kitchen-before.png',
+      afterImg: '/posters/renovation-kitchen-after.png',
     },
     {
       tag: 'Bedroom Renovation',
       title: 'Outdated Bedroom to Master Suite',
       desc: 'New wall panelling, integrated floor-to-ceiling wardrobe, false ceiling with cove lighting, and premium laminate flooring completed without family vacating.',
-      beforeImg: '/posters/pricing-axis.avif',
-      afterImg: '/posters/portfolio.avif',
+      beforeImg: '/posters/renovation-bedroom-before.png',
+      afterImg: '/posters/renovation-bedroom-after.png',
     },
     {
       tag: 'Living Room Renovation',
       title: 'Dated Living Space to Open Plan',
       desc: 'Sintered stone feature wall added, TV console redesigned, new Gyproc false ceiling, ambient cove lighting throughout. Transformed in 18 days.',
-      beforeImg: '/posters/portfolio.avif',
-      afterImg: '/posters/hero.avif',
+      beforeImg: '/posters/renovation-living-before.png',
+      afterImg: '/posters/renovation-living-after.png',
     },
   ];
 
@@ -108,25 +137,25 @@ export default async function RenovationPage() {
       title: '3BHK Complete Home Renovation Makeover',
       tag: 'Full Home Renovation',
       location: 'Adyar, Chennai',
-      image: '/posters/hero.avif',
+      image: '/posters/project-3bhk-adyar.png',
     },
     {
       title: 'Old Slab Kitchen to Modern Modular',
       tag: 'Kitchen Renovation',
       location: 'T. Nagar, Chennai',
-      image: '/posters/pricing-axis.avif',
+      image: '/posters/renovation-kitchen-after.png',
     },
     {
       title: 'Master Bedroom False Ceiling & Joinery Upgrade',
       tag: 'Bedroom Renovation',
       location: 'Velachery, Chennai',
-      image: '/posters/portfolio.avif',
+      image: '/posters/renovation-bedroom-after.png',
     },
     {
       title: 'Living Room Feature Wall & Open Plan',
       tag: 'Living Room Renovation',
       location: 'Anna Nagar, Chennai',
-      image: '/posters/persona-router.avif',
+      image: '/posters/renovation-living-after.png',
     },
   ];
 
@@ -254,47 +283,70 @@ export default async function RenovationPage() {
         })}
       />
 
-      {/* 1. Hero Section */}
-      <section className="relative overflow-hidden pt-12 pb-16 bg-surface-deep border-b border-border-subtle/40">
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-accent/30 via-transparent to-transparent pointer-events-none" />
+      {/* 1. Hero Section with Ken Burns Cinematic Background */}
+      <section className="relative overflow-hidden pt-12 pb-16 min-h-[80vh] flex flex-col justify-center bg-surface-deep border-b border-border-subtle/40 isolate">
+        {/* Full-Bleed Background Image with Ken Burns Cinematic Effect */}
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          <Image
+            src="/posters/residential-renovation-hero.png"
+            alt="Luxe Axis Complete Home Renovation & Transformation in Chennai"
+            fill
+            priority
+            className="object-cover animate-ken-burns opacity-40 scale-105"
+          />
+          {/* Ambient Gradient Overlay for High-Contrast Text Legibility */}
+          <div className="absolute inset-0 bg-gradient-to-r from-surface-deep via-surface-deep/90 to-surface-deep/60" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-surface-deep via-surface-deep/80 to-transparent" />
+        </div>
 
-        <Container>
+        <Container className="relative z-10">
           <Breadcrumbs
             path="/residential/renovation"
             labels={{ renovation: 'Home Renovation' }}
           />
 
           <Stack gap={6} className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 w-fit">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 w-fit backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
               <span className="font-ui text-overline uppercase tracking-wider text-accent font-bold">
                 Old Home to New. Without the Wait.
               </span>
             </div>
 
-            <h1 className="font-display text-[length:var(--typography-display-font-size)] leading-[1.1] tracking-[var(--font-tracking-tight)] text-on-surface font-bold">
+            <h1 className="font-display text-[length:var(--typography-display-font-size)] leading-[1.08] tracking-[var(--font-tracking-tight)] text-on-surface font-bold drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
               Home Renovation <br />
               <span className="text-accent">in Chennai</span>
             </h1>
 
-            <p className="text-[length:var(--typography-body-lg-font-size)] text-on-surface-2 font-medium leading-relaxed max-w-3xl">
+            <p className="text-[length:var(--typography-body-lg-font-size)] text-on-surface font-medium leading-relaxed max-w-3xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
               Transform your existing home without moving out. Fixed price, zero
               disruption, 45-day delivery guarantee, and a flat 10-year warranty
               on every element of the renovation.
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
-              <Button as="a" href="/book-audit" size="lg">
+              <Button
+                as="a"
+                href="/book-audit"
+                size="lg"
+                className="shadow-2xl"
+              >
                 Book Free Site Visit
               </Button>
-              <Button as="a" href="/portfolio" variant="secondary" size="lg">
+              <Button
+                as="a"
+                href="/portfolio"
+                variant="secondary"
+                size="lg"
+                className="bg-surface-raised/90 border border-accent/30 backdrop-blur-md"
+              >
                 View Renovations →
               </Button>
             </div>
 
-            {/* Key Stats Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-8 border-t border-border-subtle/50">
-              <div>
+            {/* Hero Key Stats Bar with Liquid Glass Cards */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-8 border-t border-accent/20">
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   10,000+
                 </strong>
@@ -302,7 +354,7 @@ export default async function RenovationPage() {
                   Homes Renewed
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   45 Days
                 </strong>
@@ -310,7 +362,7 @@ export default async function RenovationPage() {
                   Max Timeline
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   10 Yr
                 </strong>
@@ -318,7 +370,7 @@ export default async function RenovationPage() {
                   Flat Warranty
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   4.9 ★
                 </strong>
@@ -326,12 +378,12 @@ export default async function RenovationPage() {
                   Google Rating
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center col-span-2 sm:col-span-1">
                 <strong className="block font-display text-h3 text-accent font-bold">
-                  3
+                  0 Days
                 </strong>
                 <span className="text-overline text-on-surface-muted uppercase tracking-wider">
-                  Chennai Studios
+                  Disruption SLA
                 </span>
               </div>
             </div>
@@ -515,12 +567,12 @@ export default async function RenovationPage() {
         <div className="max-w-4xl mx-auto">
           <BeforeAfterSlider
             beforeImage={{
-              src: '/posters/persona-router.avif',
-              alt: 'Dated 15-year-old Chennai home before renovation',
+              src: '/posters/renovation-living-before.png',
+              alt: 'Dated 15-year-old Chennai home living room before renovation',
             }}
             afterImage={{
-              src: '/posters/hero.avif',
-              alt: 'Completely renovated modern luxury home by Luxe Axis',
+              src: '/posters/renovation-living-after.png',
+              alt: 'Completely renovated modern luxury open-plan living room by Luxe Axis',
             }}
           />
           <p className="text-center text-small text-on-surface-muted mt-3">

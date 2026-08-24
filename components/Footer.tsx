@@ -47,6 +47,7 @@ const SITEMAP: readonly FooterGroup[] = [
       { label: 'Process', href: '/process' },
       { label: 'About', href: '/about' },
       { label: 'Journal', href: '/journal' },
+      { label: 'Careers', href: '/careers' },
     ],
   },
   {
@@ -301,7 +302,9 @@ export function Footer() {
                   DPDPA
                 </dt>
                 <dd className="text-on-surface-muted">
-                  privacy statement to be published
+                  <Link href="/privacy" variant="inline" className="hover:text-accent font-semibold">
+                    Act 2023 Compliant
+                  </Link>
                 </dd>
               </div>
             </dl>

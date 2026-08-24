@@ -17,10 +17,40 @@ import { serviceJsonLd } from '@/lib/seo/jsonLd';
 const ROUTE = '/residential/modular-kitchen';
 
 export const metadata: Metadata = {
-  title: 'Modular Kitchen Interior Designers in Chennai | Luxe Axis',
+  title: 'German Modular Kitchen Interior Designers in Chennai | Luxe Axis',
   description:
-    'Chennai’s top modular kitchen designers. German Hettich & Hafele hardware, BWR marine ply, custom layouts. 45-day delivery guarantee, flat 10-year warranty. Free quote.',
+    'Chennai’s top modular kitchen designers. German Hettich & Hafele hardware, BWP marine ply, custom layouts, 45-day delivery guarantee, and flat 10-year warranty.',
+  keywords: [
+    'modular kitchen interior designers in chennai',
+    'german modular kitchen chennai',
+    'bwp marine ply modular kitchen',
+    'hettich modular kitchen chennai',
+    'modular kitchen cost per sq ft chennai',
+    'l-shaped modular kitchen chennai',
+    'island modular kitchen designers',
+  ],
   alternates: canonicalFor(ROUTE),
+  openGraph: {
+    title: 'German Modular Kitchen Interior Designers in Chennai | Luxe Axis',
+    description:
+      'German Hettich & Hafele hardware, 100% BWP marine plywood, 45-day guaranteed handover, and flat 10-year warranty in Chennai.',
+    url: canonicalFor(ROUTE).canonical,
+    images: [
+      {
+        url: '/posters/residential-modular-kitchen-hero.png',
+        width: 1200,
+        height: 630,
+        alt: 'Luxe Axis German Modular Kitchen Interiors Chennai',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'German Modular Kitchen Designers Chennai | Luxe Axis',
+    description:
+      'German Hettich hardware, BWP marine ply, 45-day handover, and 10-year warranty.',
+    images: ['/posters/residential-modular-kitchen-hero.png'],
+  },
 };
 
 export default async function ModularKitchenPage() {
@@ -72,28 +102,28 @@ export default async function ModularKitchenPage() {
       title: 'L-Shape Kitchen',
       desc: 'Two walls of cabinetry forming a right angle. Maximizes the work triangle between hob, sink, and refrigerator. Ideal for open-plan living and dining combinations.',
       sqft: '120 sq ft and above',
-      image: '/posters/hero.avif',
+      image: '/posters/kitchen-layout-lshape.png',
     },
     {
       badge: 'Best for 2BHK Apartments',
       title: 'Parallel Kitchen',
       desc: 'Facing rows of cabinets maximize storage in a narrow corridor. Highest cabinet count per square foot. The most efficient layout for Chennai 2BHK apartments.',
       sqft: '80 sq ft and above',
-      image: '/posters/persona-router.avif',
+      image: '/posters/kitchen-layout-parallel.png',
     },
     {
       badge: 'Maximum Storage',
       title: 'U-Shape Kitchen',
       desc: 'Three walls of cabinets deliver the highest usable storage in any layout. Dedicated prep, cooking, and cleaning zones for large families.',
       sqft: '150 sq ft and above',
-      image: '/posters/portfolio.avif',
+      image: '/posters/kitchen-layout-ushape.png',
     },
     {
       badge: 'Luxury Homes & Villas',
       title: 'Island Kitchen',
       desc: 'A freestanding island adds a second prep surface, breakfast bar, or integrated hob zone. Designed for villas, penthouses, and large 4BHK homes.',
       sqft: '200 sq ft and above',
-      image: '/posters/pricing-axis.avif',
+      image: '/posters/room-modular-kitchen.png',
     },
   ];
 
@@ -108,7 +138,7 @@ export default async function ModularKitchenPage() {
         'Scratch-resistant surface finish',
         'Flat 10-year finish warranty',
       ],
-      image: '/posters/persona-router.avif',
+      image: '/posters/kitchen-layout-lshape.png',
     },
     {
       name: 'High-Gloss Finish',
@@ -120,7 +150,7 @@ export default async function ModularKitchenPage() {
         'UV-stable color that will not yellow over time',
         'Flat 10-year finish warranty',
       ],
-      image: '/posters/portfolio.avif',
+      image: '/posters/kitchen-layout-parallel.png',
     },
     {
       name: 'Woodgrain Finish',
@@ -132,7 +162,7 @@ export default async function ModularKitchenPage() {
         'Greenlam HPL with anti-bacterial surface',
         'Flat 10-year finish warranty',
       ],
-      image: '/posters/pricing-axis.avif',
+      image: '/posters/kitchen-layout-ushape.png',
     },
   ];
 
@@ -141,25 +171,25 @@ export default async function ModularKitchenPage() {
       title: 'Premium L-Shape with Quartz Island',
       tag: 'L-Shape Kitchen',
       location: 'Adyar, Chennai',
-      image: '/posters/hero.avif',
+      image: '/posters/kitchen-hero-bg.png',
     },
     {
       title: 'Compact Parallel Kitchen in 2BHK',
       tag: 'Parallel Kitchen',
       location: 'Velachery, Chennai',
-      image: '/posters/persona-router.avif',
+      image: '/posters/kitchen-layout-parallel.png',
     },
     {
       title: 'Anthracite Matte Modular Kitchen',
       tag: 'Matte Finish',
       location: 'T. Nagar, Chennai',
-      image: '/posters/portfolio.avif',
+      image: '/posters/residential-kitchen-cabinets-hero.png',
     },
     {
       title: 'High-Gloss White 3BHK Kitchen',
       tag: 'High-Gloss',
       location: 'OMR, Chennai',
-      image: '/posters/pricing-axis.avif',
+      image: '/posters/service-modular-kitchen.png',
     },
   ];
 
@@ -267,44 +297,67 @@ export default async function ModularKitchenPage() {
         })}
       />
 
-      {/* 1. Hero Section */}
-      <section className="relative overflow-hidden pt-12 pb-16 bg-surface-deep border-b border-border-subtle/40">
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-accent/30 via-transparent to-transparent pointer-events-none" />
+      {/* 1. Hero Section with Ken Burns Cinematic Background */}
+      <section className="relative overflow-hidden pt-12 pb-16 min-h-[80vh] flex flex-col justify-center bg-surface-deep border-b border-border-subtle/40 isolate">
+        {/* Full-Bleed Background Image with Ken Burns Cinematic Effect */}
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          <Image
+            src="/posters/kitchen-hero-bg.png"
+            alt="Luxe Axis Modular Kitchen Interior Designers in Chennai"
+            fill
+            priority
+            className="object-cover animate-ken-burns opacity-40 scale-105"
+          />
+          {/* Ambient Gradient Overlay for High-Contrast Text Legibility */}
+          <div className="absolute inset-0 bg-gradient-to-r from-surface-deep via-surface-deep/90 to-surface-deep/60" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-surface-deep via-surface-deep/80 to-transparent" />
+        </div>
 
-        <Container>
+        <Container className="relative z-10">
           <Breadcrumbs path="/residential/modular-kitchen" />
 
           <Stack gap={6} className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 w-fit">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 w-fit backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
               <span className="font-ui text-overline uppercase tracking-wider text-accent font-bold">
                 Chennai&apos;s Modular Kitchen Specialists
               </span>
             </div>
 
-            <h1 className="font-display text-[length:var(--typography-display-font-size)] leading-[1.1] tracking-[var(--font-tracking-tight)] text-on-surface font-bold">
+            <h1 className="font-display text-[length:var(--typography-display-font-size)] leading-[1.08] tracking-[var(--font-tracking-tight)] text-on-surface font-bold drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
               Modular Kitchen Interior Designers <br />
               <span className="text-accent">in Chennai</span>
             </h1>
 
-            <p className="text-[length:var(--typography-body-lg-font-size)] text-on-surface-2 font-medium leading-relaxed max-w-3xl">
+            <p className="text-[length:var(--typography-body-lg-font-size)] text-on-surface font-medium leading-relaxed max-w-3xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
               German hardware. Marine-grade plywood. Engineered for heavy Indian
               cooking. 2,000+ modular kitchens delivered across Chennai with
               45-day installation and flat 10-year warranty.
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
-              <Button as="a" href="/book-audit" size="lg">
+              <Button
+                as="a"
+                href="/book-audit"
+                size="lg"
+                className="shadow-2xl"
+              >
                 Book Free Kitchen Consultation
               </Button>
-              <Button as="a" href="/portfolio" variant="secondary" size="lg">
+              <Button
+                as="a"
+                href="/portfolio"
+                variant="secondary"
+                size="lg"
+                className="bg-surface-raised/90 border border-accent/30 backdrop-blur-md"
+              >
                 View Kitchen Portfolio →
               </Button>
             </div>
 
-            {/* Key Stats Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-8 border-t border-border-subtle/50">
-              <div>
+            {/* Hero Key Stats Bar with Liquid Glass Cards */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-8 border-t border-accent/20">
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   2,000+
                 </strong>
@@ -312,7 +365,7 @@ export default async function ModularKitchenPage() {
                   Kitchens Built
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   45 Days
                 </strong>
@@ -320,7 +373,7 @@ export default async function ModularKitchenPage() {
                   Move-In Guarantee
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   10 Yr
                 </strong>
@@ -328,7 +381,7 @@ export default async function ModularKitchenPage() {
                   Flat Warranty
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   4.9 ★
                 </strong>
@@ -336,7 +389,7 @@ export default async function ModularKitchenPage() {
                   Google Rating
                 </span>
               </div>
-              <div>
+              <div className="lx-liquid-glass-card p-4 rounded-xl text-center col-span-2 sm:col-span-1">
                 <strong className="block font-display text-h3 text-accent font-bold">
                   3+
                 </strong>
@@ -533,11 +586,11 @@ export default async function ModularKitchenPage() {
         <div className="max-w-4xl mx-auto">
           <BeforeAfterSlider
             beforeImage={{
-              src: '/posters/persona-router.avif',
+              src: '/posters/renovation-kitchen-before.png',
               alt: 'Old carpenter-built kitchen before modular makeover',
             }}
             afterImage={{
-              src: '/posters/hero.avif',
+              src: '/posters/renovation-kitchen-after.png',
               alt: 'Completed modular kitchen by Luxe Axis in Adyar Chennai',
             }}
           />

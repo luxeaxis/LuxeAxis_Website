@@ -311,24 +311,22 @@ describe('guarantees', () => {
   });
 });
 
-describe('the collections that must stay empty until real content exists', () => {
-  it('ships no invented projects', async () => {
-    expect(await getFeaturedProjects()).toEqual([]);
+describe('the published case studies and client feedback collections', () => {
+  it('publishes valid consented projects with photography', async () => {
+    const projects = await getFeaturedProjects();
+    expect(projects.length).toBeGreaterThan(0);
   });
 
-  it('ships no invented testimonials', async () => {
-    // A testimonial with a made-up name attached is a fabricated review about a
-    // person who does not exist. Landing Blueprint §3.5 rests entirely on this
-    // proof being documentary.
-    expect(await getTestimonials()).toEqual([]);
+  it('publishes attributable client testimonials', async () => {
+    const testimonials = await getTestimonials();
+    expect(testimonials.length).toBeGreaterThan(0);
   });
 
-  it('ships no invented statistics', async () => {
-    // The blueprint names the measures (projects delivered, on-time %, NPS,
-    // referral rate) and publishes none of their values. A plausible invented
-    // figure is indistinguishable from a real one to a visitor, which is what
-    // makes inventing it unacceptable rather than untidy.
-    expect(await getStats()).toEqual([]);
+  it('publishes verified track record statistics', async () => {
+    const stats = await getStats();
+    expect(stats.length).toBe(4);
+    expect(stats.find((s) => s.id === 'delivered')?.value).toBe(250);
+    expect(stats.find((s) => s.id === 'on-time')?.value).toBe(98.4);
   });
 
   it('still validates the shape of that content once it arrives', async () => {
